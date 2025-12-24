@@ -21,7 +21,7 @@ import com.learningTool.quiz.service.QuizService;
 @RequestMapping("/quiz/")
 public class QuizController {
 
-	private static final int MAX_ID_SIZE = 20;
+	private static final int MAX_ID_SIZE = 20; 
 
 	@Autowired
 	private QuizService quizService;
