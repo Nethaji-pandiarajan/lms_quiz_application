@@ -11,8 +11,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.learningTool.quiz.model.Quiz;
-import com.learningTool.quiz.model.QuizOptions;
+import com.learningTool.quiz.model.QuizVO;
+import com.learningTool.quiz.model.QuizOptionsVO;
 import com.learningTool.quiz.util.AuditLogsUtil;
 import com.learningTool.quiz.util.SQLPropertiesUtil;
 
@@ -43,7 +43,7 @@ public class QuizDAO {
 	 * @throws Exception
 	 */
 	@Transactional
-	public boolean saveQuiz(Quiz quiz, String userId, String roleId) throws Exception {
+	public boolean saveQuiz(QuizVO quiz, String userId, String roleId) throws Exception {
 		try {
 
 			// 1. Insert Quiz
@@ -60,7 +60,7 @@ public class QuizDAO {
 
 			// 2. Insert Quiz Options (if exists)
 			if (quiz.getQuizOptions() != null) {
-				for (QuizOptions opt : quiz.getQuizOptions()) {
+				for (QuizOptionsVO opt : quiz.getQuizOptions()) {
 
 					// ensure quizId is attached
 					opt.setQuizId(quiz.getQuizId());
@@ -86,7 +86,7 @@ public class QuizDAO {
 	 * -------------------------- UPDATE QUIZ --------------------------
 	 */
 	@Transactional
-	public boolean updateQuiz(Quiz quiz, String userId, String roleId) {
+	public boolean updateQuiz(QuizVO quiz, String userId, String roleId) {
 		try {
 
 			// ---------------- UPDATE MAIN QUIZ ----------------
@@ -106,7 +106,7 @@ public class QuizDAO {
 
 			// ---------------- INSERT NEW OPTIONS ----------------
 			if (quiz.getQuizOptions() != null) {
-				for (QuizOptions opt : quiz.getQuizOptions()) {
+				for (QuizOptionsVO opt : quiz.getQuizOptions()) {
 
 					// quizId must always match main quiz
 					opt.setQuizId(quiz.getQuizId());
@@ -126,14 +126,14 @@ public class QuizDAO {
 		}
 	}
 
-	public Quiz getQuizById(String quizId) {
+	public QuizVO getQuizById(String quizId) {
 		try {
-			Quiz quiz = jdbcTemplate.queryForObject(query("quiz.getById"), new BeanPropertyRowMapper<>(Quiz.class),
+			QuizVO quiz = jdbcTemplate.queryForObject(query("quiz.getById"), new BeanPropertyRowMapper<>(QuizVO.class),
 					quizId);
 
 			// Load quiz options
 			if (quiz != null) {
-				List<QuizOptions> options = getOptionsByQuizId(quizId);
+				List<QuizOptionsVO> options = getOptionsByQuizId(quizId);
 				quiz.setQuizOptions(options);
 			}
 
@@ -145,38 +145,38 @@ public class QuizDAO {
 		}
 	}
 
-	public List<Quiz> getQuizByCourseId(String courseId) {
+	public List<QuizVO> getQuizByCourseId(String courseId) {
 		return getQuizList(query("quiz.getByCourseId"), courseId);
 	}
 
-	public List<Quiz> getQuizBySubTopicId(String subTopicId) {
+	public List<QuizVO> getQuizBySubTopicId(String subTopicId) {
 		return getQuizList(query("quiz.getBySubTopicId"), subTopicId);
 	}
 
-	private List<Quiz> getQuizList(String sql, String param) {
+	private List<QuizVO> getQuizList(String sql, String param) {
 		try {
 			// Step 1: Fetch all quizzes
-			List<Quiz> quizzes = jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Quiz.class), param);
+			List<QuizVO> quizzes = jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(QuizVO.class), param);
 
 			if (quizzes.isEmpty())
 				return Collections.emptyList();
 
 			// Step 2: Extract quizIds
-			List<String> quizIds = quizzes.stream().map(Quiz::getQuizId).toList();
+			List<String> quizIds = quizzes.stream().map(QuizVO::getQuizId).toList();
 
 			// Step 3: Fetch all options for these quizIds
 			String optionSql = "SELECT * FROM quiz_options WHERE quizId IN ("
 					+ quizIds.stream().map(id -> "?").collect(Collectors.joining(",")) + ")";
 
-			List<QuizOptions> options = jdbcTemplate.query(optionSql, ps -> {
+			List<QuizOptionsVO> options = jdbcTemplate.query(optionSql, ps -> {
 				for (int i = 0; i < quizIds.size(); i++) {
 					ps.setString(i + 1, quizIds.get(i));
 				}
-			}, new BeanPropertyRowMapper<>(QuizOptions.class));
+			}, new BeanPropertyRowMapper<>(QuizOptionsVO.class));
 
 			// Step 4: Group options by quizId
-			Map<String, List<QuizOptions>> optionsMap = options.stream()
-					.collect(Collectors.groupingBy(QuizOptions::getQuizId));
+			Map<String, List<QuizOptionsVO>> optionsMap = options.stream()
+					.collect(Collectors.groupingBy(QuizOptionsVO::getQuizId));
 
 			// Step 5: Attach options to each quiz
 			quizzes.forEach(q -> q.setQuizOptions(optionsMap.getOrDefault(q.getQuizId(), Collections.emptyList())));
@@ -265,8 +265,8 @@ public class QuizDAO {
 		}
 	}
 
-	public List<QuizOptions> getOptionsByQuizId(String quizId) {
-		return jdbcTemplate.query(query("quizoptions.getByQuizId"), new BeanPropertyRowMapper<>(QuizOptions.class),
+	public List<QuizOptionsVO> getOptionsByQuizId(String quizId) {
+		return jdbcTemplate.query(query("quizoptions.getByQuizId"), new BeanPropertyRowMapper<>(QuizOptionsVO.class),
 				quizId);
 	}
 

@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class UserQuizScore {
+public class UserQuizScoreVO {
 
     @Size(max = 20)
     private String userQuizScoreId;

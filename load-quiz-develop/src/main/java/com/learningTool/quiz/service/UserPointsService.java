@@ -2,19 +2,19 @@ package com.learningTool.quiz.service;
 
 import java.util.List;
 
-import com.learningTool.quiz.model.UserPoints;
-import com.learningTool.quiz.model.UserPointsTransaction;
+import com.learningTool.quiz.model.UserPointsTransactionVO;
+import com.learningTool.quiz.model.UserPointsVO;
 
 public interface UserPointsService {
 
-	boolean createPoints(UserPoints userPoints);
+	boolean createPoints(UserPointsVO userPoints);
 
-	UserPoints updatePoints(UserPoints userPoints);
+	UserPointsVO updatePoints(UserPointsVO userPoints);
 
-	UserPoints getPointsById(String id);
+	UserPointsVO getPointsById(String id);
 
-	List<UserPointsTransaction> getTransactionsByPointsId(String userPointsId);
+	List<UserPointsTransactionVO> getTransactionsByPointsId(String userPointsId);
 
-	boolean addTransaction(UserPointsTransaction transaction);
+	boolean addTransaction(UserPointsTransactionVO transaction);
 
 }

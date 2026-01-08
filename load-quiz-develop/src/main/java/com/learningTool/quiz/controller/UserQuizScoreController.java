@@ -13,7 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import com.learningTool.quiz.model.UserQuizScore;
+import com.learningTool.quiz.model.UserQuizScoreVO;
 import com.learningTool.quiz.service.UserQuizScoreService;
 
 @Validated
@@ -27,14 +27,14 @@ public class UserQuizScoreController {
 	private UserQuizScoreService userQuizScoreService;
 
 	@PostMapping(path = "createQuizScore", consumes = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<String> createUserQuizScore(@Valid @RequestBody UserQuizScore userQuizScore) {
+	public ResponseEntity<String> createUserQuizScore(@Valid @RequestBody UserQuizScoreVO userQuizScore) {
 		return userQuizScoreService.createQuizScore(userQuizScore) ? ResponseEntity.ok("success")
 				: ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("failed");
 	}
 
 	@PutMapping(path = "updateScores/{scoreId}", consumes = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<UserQuizScore> updateScore(@PathVariable @NotBlank @Size(max = MAX_ID_SIZE) String scoreId,
-			@Valid @RequestBody UserQuizScore userQuizScore) {
+	public ResponseEntity<UserQuizScoreVO> updateScore(@PathVariable @NotBlank @Size(max = MAX_ID_SIZE) String scoreId,
+			@Valid @RequestBody UserQuizScoreVO userQuizScore) {
 
 		userQuizScore.setUserQuizScoreId(scoreId);
 		return ResponseEntity.ok(userQuizScoreService.updateScore(userQuizScore));
@@ -53,19 +53,19 @@ public class UserQuizScoreController {
 	 */
 
 	@GetMapping("/by-user/{userId}")
-	public ResponseEntity<List<UserQuizScore>> getScoresByUser(
+	public ResponseEntity<List<UserQuizScoreVO>> getScoresByUser(
 			@PathVariable @NotBlank @Size(max = MAX_ID_SIZE) String userId) {
 		return ResponseEntity.ok(userQuizScoreService.getScoresByUserId(userId));
 	}
 
 	@GetMapping("/by-quiz/{quizId}")
-	public ResponseEntity<List<UserQuizScore>> getScoresByQuiz(
+	public ResponseEntity<List<UserQuizScoreVO>> getScoresByQuiz(
 			@PathVariable @NotBlank @Size(max = MAX_ID_SIZE) String quizId) {
 		return ResponseEntity.ok(userQuizScoreService.getScoresByQuizId(quizId));
 	}
 
 	@GetMapping
-	public ResponseEntity<List<UserQuizScore>> getAllScores() {
+	public ResponseEntity<List<UserQuizScoreVO>> getAllScores() {
 		return ResponseEntity.ok(userQuizScoreService.getAllScores());
 	}
 }

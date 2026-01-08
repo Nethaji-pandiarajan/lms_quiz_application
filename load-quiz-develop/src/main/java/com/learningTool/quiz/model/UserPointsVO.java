@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class UserPoints {
+public class UserPointsVO {
 
 	@Size(max = 20)
 	private String userPointsId;

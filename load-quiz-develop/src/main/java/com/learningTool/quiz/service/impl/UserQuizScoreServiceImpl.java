@@ -5,7 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.learningTool.quiz.model.UserQuizScore;
+import com.learningTool.quiz.model.UserQuizScoreVO;
 import com.learningTool.quiz.repository.UserQuizScoreDAO;
 import com.learningTool.quiz.service.UserQuizScoreService;
 
@@ -19,12 +19,12 @@ public class UserQuizScoreServiceImpl implements UserQuizScoreService {
 	private UserQuizScoreDAO userQuizScoreDAO;
 
 	@Override
-	public boolean createQuizScore(UserQuizScore userQuizScore) {
+	public boolean createQuizScore(UserQuizScoreVO userQuizScore) {
 		return userQuizScoreDAO.saveUserQuizScore(userQuizScore);
 	}
 
 	@Override
-	public UserQuizScore updateScore(UserQuizScore userQuizScore) {
+	public UserQuizScoreVO updateScore(UserQuizScoreVO userQuizScore) {
 		boolean updated = userQuizScoreDAO.updateScore(userQuizScore);
 		return updated ? userQuizScore : null;
 	}
@@ -35,22 +35,22 @@ public class UserQuizScoreServiceImpl implements UserQuizScoreService {
 	}
 
 	@Override
-	public UserQuizScore getScoreById(String scoreId) {
+	public UserQuizScoreVO getScoreById(String scoreId) {
 		return userQuizScoreDAO.getUserQuizScoreById(scoreId);
 	}
 
 	@Override
-	public List<UserQuizScore> getScoresByUserId(String userId) {
+	public List<UserQuizScoreVO> getScoresByUserId(String userId) {
 		return userQuizScoreDAO.getScoresByUserId(userId);
 	}
 
 	@Override
-	public List<UserQuizScore> getScoresByQuizId(String quizId) {
+	public List<UserQuizScoreVO> getScoresByQuizId(String quizId) {
 		return userQuizScoreDAO.getScoresByQuizId(quizId);
 	}
 
 	@Override
-	public List<UserQuizScore> getAllScores() {
+	public List<UserQuizScoreVO> getAllScores() {
 		return userQuizScoreDAO.getAllScores();
 	}
 

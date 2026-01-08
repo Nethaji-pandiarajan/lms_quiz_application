@@ -1,15 +1,13 @@
 package com.learningTool.quiz.service.impl;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import org.apache.logging.log4j.util.Strings;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.learningTool.quiz.model.Quiz;
-import com.learningTool.quiz.model.QuizOptions;
+import com.learningTool.quiz.model.QuizOptionsVO;
+import com.learningTool.quiz.model.QuizVO;
 import com.learningTool.quiz.repository.QuizDAO;
 import com.learningTool.quiz.service.QuizService;
 import com.learningTool.quiz.util.ServiceUtil;
@@ -27,32 +25,32 @@ public class QuizServiceImpl implements QuizService {
 	private ServiceUtil serviceUtil;
 
 	@Override
-	public boolean createQuiz(Quiz quiz, String userId, String roleId) throws Exception {
+	public boolean createQuiz(QuizVO quiz, String userId, String roleId) throws Exception {
 		prepareAndValidateQuiz(quiz, userId);
 		return quizDAO.saveQuiz(quiz, userId, roleId);
 	}
 
 	@Override
-	public boolean updateQuiz(Quiz quiz, String userId, String roleId) {
+	public boolean updateQuiz(QuizVO quiz, String userId, String roleId) {
 		prepareAndValidateQuiz(quiz, userId);
 		return quizDAO.updateQuiz(quiz, userId, roleId);
 	}
 
 	@Override
-	public Quiz getQuizById(String quizId) {
+	public QuizVO getQuizById(String quizId) {
 		return quizDAO.getQuizById(quizId);
 	}
 
 	@Override
-	public List<Quiz> getQuizByCourseId(String courseId) {
-		List<Quiz> quizzes = quizDAO.getQuizByCourseId(courseId);
+	public List<QuizVO> getQuizByCourseId(String courseId) {
+		List<QuizVO> quizzes = quizDAO.getQuizByCourseId(courseId);
 		shuffleQuiz(quizzes);
 		return quizzes;
 	}
 
 	@Override
-	public List<Quiz> getQuizBySubTopicId(String subTopicId) {
-		List<Quiz> quizzes = quizDAO.getQuizBySubTopicId(subTopicId);
+	public List<QuizVO> getQuizBySubTopicId(String subTopicId) {
+		List<QuizVO> quizzes = quizDAO.getQuizBySubTopicId(subTopicId);
 		shuffleQuiz(quizzes);
 		return quizzes;
 	}
@@ -72,10 +70,10 @@ public class QuizServiceImpl implements QuizService {
 		return quizDAO.deleteQuizBySubTopicId(subTopicId, subTopicId, subTopicId);
 	}
 
-	public List<Quiz> shuffleQuiz(List<Quiz> quizzes) {
+	public List<QuizVO> shuffleQuiz(List<QuizVO> quizzes) {
 
 		Collections.shuffle(quizzes);
-		for (Quiz quiz : quizzes) {
+		for (QuizVO quiz : quizzes) {
 			if (quiz.getQuizOptions() != null) {
 				Collections.shuffle(quiz.getQuizOptions());
 			}
@@ -83,7 +81,7 @@ public class QuizServiceImpl implements QuizService {
 		return quizzes;
 	}
 
-	private void prepareAndValidateQuiz(Quiz quiz, String userId) {
+	private void prepareAndValidateQuiz(QuizVO quiz, String userId) {
 
 		// 1. Generate Quiz ID if missing
 		if (serviceUtil.isEmpty(quiz.getQuizId())) {
@@ -107,7 +105,7 @@ public class QuizServiceImpl implements QuizService {
 		if (quiz.getQuizOptions() != null && !quiz.getQuizOptions().isEmpty()) {
 			boolean hasCorrect = false;
 
-			for (QuizOptions opt : quiz.getQuizOptions()) {
+			for (QuizOptionsVO opt : quiz.getQuizOptions()) {
 				// Generate Option ID
 				if (serviceUtil.isEmpty(opt.getOptionId())) {
 					opt.setOptionId(serviceUtil.generateUUID("QOPT"));
@@ -131,4 +129,5 @@ public class QuizServiceImpl implements QuizService {
 			}
 		}
 	}
+
 }

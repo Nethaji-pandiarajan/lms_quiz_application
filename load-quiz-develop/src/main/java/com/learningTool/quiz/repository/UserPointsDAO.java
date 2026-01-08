@@ -9,8 +9,8 @@ import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
-import com.learningTool.quiz.model.UserPoints;
-import com.learningTool.quiz.model.UserPointsTransaction;
+import com.learningTool.quiz.model.UserPointsTransactionVO;
+import com.learningTool.quiz.model.UserPointsVO;
 import com.learningTool.quiz.util.SQLPropertiesUtil;
 
 @Repository
@@ -29,7 +29,7 @@ public class UserPointsDAO {
 	}
 
 	/* ---------------- CREATE ---------------- */
-	public boolean createPoints(UserPoints userPoints) {
+	public boolean createPoints(UserPointsVO userPoints) {
 
 		try {
 			int rows = jdbcTemplate.update(q("userpoints.insert"), userPoints.getUserPointsId(), userPoints.getUserId(),
@@ -43,7 +43,7 @@ public class UserPointsDAO {
 	}
 
 	/* ---------------- UPDATE ---------------- */
-	public UserPoints updatePoints(UserPoints userPoints) {
+	public UserPointsVO updatePoints(UserPointsVO userPoints) {
 
 		try {
 			jdbcTemplate.update(q("userpoints.update"), userPoints.getTotalPoints(), userPoints.getUserId());
@@ -55,23 +55,23 @@ public class UserPointsDAO {
 	}
 
 	/* ---------------- GET BY ID ---------------- */
-	public UserPoints getPointsById(String id) {
-		List<UserPoints> list = jdbcTemplate.query(q("userpoints.getByUserId"),
-				new BeanPropertyRowMapper<>(UserPoints.class), id);
+	public UserPointsVO getPointsById(String id) {
+		List<UserPointsVO> list = jdbcTemplate.query(q("userpoints.getByUserId"),
+				new BeanPropertyRowMapper<>(UserPointsVO.class), id);
 		return list.isEmpty() ? null : list.get(0);
 	}
 
 	/* ---------------- TRANSACTION INSERT ---------------- */
-	public boolean insertTransaction(UserPointsTransaction t) {
+	public boolean insertTransaction(UserPointsTransactionVO t) {
 		int rows = jdbcTemplate.update(q("userPointsTransaction.insert"), t.getTransactionId(), t.getUserPointsId(),
 				t.getPointsChange(), t.getReason());
 		return rows > 0;
 	}
 
 	/* ---------------- TRANSACTION BY POINTS ID ---------------- */
-	public List<UserPointsTransaction> getTransactionsByPointsId(String id) {
+	public List<UserPointsTransactionVO> getTransactionsByPointsId(String id) {
 		return jdbcTemplate.query(q("userPointsTransaction.getByPointsId"),
-				new BeanPropertyRowMapper<>(UserPointsTransaction.class), id);
+				new BeanPropertyRowMapper<>(UserPointsTransactionVO.class), id);
 	}
 
 }

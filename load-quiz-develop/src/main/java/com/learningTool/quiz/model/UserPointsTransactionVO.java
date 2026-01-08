@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class UserPointsTransaction {
+public class UserPointsTransactionVO {
 
 	@Size(max = 20)
 	private String transactionId;
@@ -23,7 +23,7 @@ public class UserPointsTransaction {
 
 	@NotBlank(message = "Reason for transaction is required")
 	@Size(max = 255)
-	private String reason; 
+	private String reason;
 
 	private LocalDateTime createdOn;
 }

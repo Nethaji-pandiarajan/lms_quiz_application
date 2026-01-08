@@ -1,21 +1,21 @@
 package com.learningTool.quiz.service;
 
 import java.util.List;
-import com.learningTool.quiz.model.UserQuizScore;
+import com.learningTool.quiz.model.UserQuizScoreVO;
 
 public interface UserQuizScoreService {
 
-	boolean createQuizScore(UserQuizScore userQuizScore);
+	boolean createQuizScore(UserQuizScoreVO userQuizScore);
 
-	UserQuizScore updateScore(UserQuizScore userQuizScore);
+	UserQuizScoreVO updateScore(UserQuizScoreVO userQuizScore);
 
 	String getScoreIdsByUserId(String userId);
 
-	UserQuizScore getScoreById(String scoreId);
+	UserQuizScoreVO getScoreById(String scoreId);
 
-	List<UserQuizScore> getScoresByUserId(String userId);
+	List<UserQuizScoreVO> getScoresByUserId(String userId);
 
-	List<UserQuizScore> getScoresByQuizId(String quizId);
+	List<UserQuizScoreVO> getScoresByQuizId(String quizId);
 
-	List<UserQuizScore> getAllScores();
+	List<UserQuizScoreVO> getAllScores();
 }

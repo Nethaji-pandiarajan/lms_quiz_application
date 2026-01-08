@@ -5,8 +5,8 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.learningTool.quiz.model.UserPoints;
-import com.learningTool.quiz.model.UserPointsTransaction;
+import com.learningTool.quiz.model.UserPointsTransactionVO;
+import com.learningTool.quiz.model.UserPointsVO;
 import com.learningTool.quiz.repository.UserPointsDAO;
 import com.learningTool.quiz.service.UserPointsService;
 
@@ -17,27 +17,27 @@ public class UserPointsServiceImpl implements UserPointsService {
 	private UserPointsDAO userPointsDAO;
 
 	@Override
-	public boolean createPoints(UserPoints userPoints) {
+	public boolean createPoints(UserPointsVO userPoints) {
 		return userPointsDAO.createPoints(userPoints);
 	}
 
 	@Override
-	public UserPoints updatePoints(UserPoints userPoints) {
+	public UserPointsVO updatePoints(UserPointsVO userPoints) {
 		return userPointsDAO.updatePoints(userPoints);
 	}
 
 	@Override
-	public UserPoints getPointsById(String id) {
+	public UserPointsVO getPointsById(String id) {
 		return userPointsDAO.getPointsById(id);
 	}
 
 	@Override
-	public List<UserPointsTransaction> getTransactionsByPointsId(String id) {
+	public List<UserPointsTransactionVO> getTransactionsByPointsId(String id) {
 		return userPointsDAO.getTransactionsByPointsId(id);
 	}
 
 	@Override
-	public boolean addTransaction(UserPointsTransaction transaction) {
+	public boolean addTransaction(UserPointsTransactionVO transaction) {
 		return userPointsDAO.insertTransaction(transaction);
 	}
 

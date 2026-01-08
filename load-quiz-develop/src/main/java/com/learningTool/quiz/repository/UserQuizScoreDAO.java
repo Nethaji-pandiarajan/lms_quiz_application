@@ -9,7 +9,7 @@ import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
-import com.learningTool.quiz.model.UserQuizScore;
+import com.learningTool.quiz.model.UserQuizScoreVO;
 import com.learningTool.quiz.util.SQLPropertiesUtil;
 
 @Repository
@@ -30,7 +30,7 @@ public class UserQuizScoreDAO {
 
 	/* -------------------- CREATE -------------------- */
 
-	public boolean saveUserQuizScore(UserQuizScore userQuizScore) {
+	public boolean saveUserQuizScore(UserQuizScoreVO userQuizScore) {
 
 		try {
 
@@ -51,7 +51,7 @@ public class UserQuizScoreDAO {
 
 	/* -------------------- UPDATE -------------------- */
 
-	public boolean updateScore(UserQuizScore userQuizScore) {
+	public boolean updateScore(UserQuizScoreVO userQuizScore) {
 		try {
 
 			return jdbcTemplate.update(query("userquizscore.insert"), userQuizScore.getObtainedScore(),
@@ -67,30 +67,30 @@ public class UserQuizScoreDAO {
 
 	/* -------------------- GET BY ID -------------------- */
 
-	public UserQuizScore getUserQuizScoreById(String scoreId) {
-		List<UserQuizScore> list = jdbcTemplate.query(query("userquizscore.getById"),
-				new BeanPropertyRowMapper<>(UserQuizScore.class), scoreId);
+	public UserQuizScoreVO getUserQuizScoreById(String scoreId) {
+		List<UserQuizScoreVO> list = jdbcTemplate.query(query("userquizscore.getById"),
+				new BeanPropertyRowMapper<>(UserQuizScoreVO.class), scoreId);
 		return list.isEmpty() ? null : list.get(0);
 	}
 
 	/* -------------------- GET SCORES BY USER -------------------- */
 
-	public List<UserQuizScore> getScoresByUserId(String userId) {
-		return jdbcTemplate.query(query("userquizscore.getByUser"), new BeanPropertyRowMapper<>(UserQuizScore.class),
+	public List<UserQuizScoreVO> getScoresByUserId(String userId) {
+		return jdbcTemplate.query(query("userquizscore.getByUser"), new BeanPropertyRowMapper<>(UserQuizScoreVO.class),
 				userId);
 	}
 
 	/* -------------------- GET SCORES BY QUIZ -------------------- */
 
-	public List<UserQuizScore> getScoresByQuizId(String quizId) {
-		return jdbcTemplate.query(query("userquizscore.getByQuiz"), new BeanPropertyRowMapper<>(UserQuizScore.class),
+	public List<UserQuizScoreVO> getScoresByQuizId(String quizId) {
+		return jdbcTemplate.query(query("userquizscore.getByQuiz"), new BeanPropertyRowMapper<>(UserQuizScoreVO.class),
 				quizId);
 	}
 
 	/* -------------------- GET ALL SCORES -------------------- */
 
-	public List<UserQuizScore> getAllScores() {
-		return jdbcTemplate.query(query("userquizscore.getAll"), new BeanPropertyRowMapper<>(UserQuizScore.class));
+	public List<UserQuizScoreVO> getAllScores() {
+		return jdbcTemplate.query(query("userquizscore.getAll"), new BeanPropertyRowMapper<>(UserQuizScoreVO.class));
 	}
 
 	/* -------------------- GET SCORE IDS BY USER -------------------- */

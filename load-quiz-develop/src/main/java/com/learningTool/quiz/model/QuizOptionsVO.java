@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class QuizOptions {
+public class QuizOptionsVO {
 
 	@Size(max = 20)
 	private String optionId;
